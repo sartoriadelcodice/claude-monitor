@@ -15,7 +15,7 @@ public record MonitorProperties(String hookToken, Auth auth, Sessions sessions, 
     public record Auth(String username, String password, String jwtSecret, Duration jwtTtl) {
     }
 
-    public record Sessions(Duration staleAfter) {
+    public record Sessions(Duration staleAfter, Duration archiveStaleAfter) {
     }
 
     public record Push(String vapidPublicKey, String vapidPrivateKey, String vapidSubject) {

@@ -62,6 +62,8 @@ States: `IDLE`, `WORKING`, `NEEDS_ATTENTION`, `WAITING_INPUT`, `BACKGROUND`, `EN
 - `PostToolUse` also brings a `BACKGROUND` session back to `WORKING`, but only when it does not come from a subagent
   (`agent_id` missing): tools of background subagents don't mean the session woke up.
 - `STALE` is set by `StaleSessionJob` after `STALE_AFTER` without events.
+- A session that stays `STALE` for `ARCHIVE_STALE_AFTER` is archived by the same job: a session closed without
+  `SessionEnd` (window closed, crash, backend unreachable) would otherwise never leave the main view.
 - `ENDED` sessions are archived right away: they leave the main view and stay in the history.
   A new event that changes the state (a resume, for example) brings them back into view.
 - Project name and session folder are fixed at creation and at every `SessionStart` with `source` `startup` or

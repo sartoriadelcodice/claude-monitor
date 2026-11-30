@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) 
 
 ## [Unreleased]
 
+## [0.7.2] - 2026-11-30
+
+### Fixed
+
+- Sessions closed without a `SessionEnd` event (terminal window closed, crash, backend unreachable) no longer pile
+  up in the main view: a session that stays *Stale* for `ARCHIVE_STALE_AFTER` (24 hours by default) is archived.
+  It stays in the history and comes back on its own if it sends a new event.
+
 ## [0.7.1] - 2026-11-12
 
 ### Changed

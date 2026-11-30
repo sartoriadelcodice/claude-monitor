@@ -13,7 +13,7 @@
 
     <groupId>it.sartoriadelcodice</groupId>
     <artifactId>claude-monitor</artifactId>
-    <version>0.7.1</version>
+    <version>0.7.2</version>
     <name>claude-monitor</name>
     <description>Monitoring dashboard for Claude Code sessions</description>
 

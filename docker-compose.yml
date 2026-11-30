@@ -34,6 +34,7 @@ services:
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in the .env file}
       JWT_TTL: ${JWT_TTL:-30d}
       STALE_AFTER: ${STALE_AFTER:-30m}
+      ARCHIVE_STALE_AFTER: ${ARCHIVE_STALE_AFTER:-24h}
       VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
       VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
       VAPID_SUBJECT: ${VAPID_SUBJECT:-mailto:admin@example.com}

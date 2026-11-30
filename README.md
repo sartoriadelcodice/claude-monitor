@@ -177,6 +177,7 @@ All settings are environment variables, read from `.env` by Docker Compose
 | `JWT_SECRET`                  | —                         | Secret that signs the login tokens, at least 32 characters (required) |
 | `JWT_TTL`                     | `30d`                     | How long a login lasts                                             |
 | `STALE_AFTER`                 | `30m`                     | Time without events after which a session becomes *Stale*          |
+| `ARCHIVE_STALE_AFTER`         | `24h`                     | Time after which a *Stale* session is archived (it stays in the history) |
 | `VAPID_PUBLIC_KEY`            | —                         | Web Push public key; push is disabled when empty                   |
 | `VAPID_PRIVATE_KEY`           | —                         | Web Push private key                                               |
 | `VAPID_SUBJECT`               | `mailto:admin@example.com`| Contact required by the Web Push protocol                          |
