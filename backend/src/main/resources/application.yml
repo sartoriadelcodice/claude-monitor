@@ -38,6 +38,8 @@ monitor:
   sessions:
     # How long a session can go without events before it becomes STALE
     stale-after: ${STALE_AFTER:30m}
+    # How long a STALE session stays in the main view before it is archived
+    archive-stale-after: ${ARCHIVE_STALE_AFTER:24h}
   push:
     # VAPID keys in base64url; if empty, push notifications are disabled
     vapid-public-key: ${VAPID_PUBLIC_KEY:}

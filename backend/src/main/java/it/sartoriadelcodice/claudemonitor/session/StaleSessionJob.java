@@ -23,5 +23,9 @@ public class StaleSessionJob {
         if (marked > 0) {
             log.info("Sessions marked STALE: {}", marked);
         }
+        int archived = sessionService.archiveStaleSessions();
+        if (archived > 0) {
+            log.info("STALE sessions archived: {}", archived);
+        }
     }
 }

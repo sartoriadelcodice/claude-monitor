@@ -62,6 +62,8 @@ States: `IDLE`, `WORKING`, `NEEDS_ATTENTION`, `WAITING_INPUT`, `BACKGROUND`, `EN
 - `PostToolUse` also brings a `BACKGROUND` session back to `WORKING`, but only when it does not come from a subagent
   (`agent_id` missing): tools of background subagents don't mean the session woke up.
 - `STALE` is set by `StaleSessionJob` after `STALE_AFTER` without events.
+- A session that stays `STALE` for `ARCHIVE_STALE_AFTER` is archived by the same job: a session closed without
+  `SessionEnd` (window closed, crash, backend unreachable) would otherwise never leave the main view.
 - `ENDED` sessions are archived right away: they leave the main view and stay in the history.
   A new event that changes the state (a resume, for example) brings them back into view.
 - Project name and session folder are fixed at creation and at every `SessionStart` with `source` `startup` or
@@ -83,7 +85,9 @@ Base package `it.sartoriadelcodice.claudemonitor`, organized by feature:
 - The hook payload is stored without the conversation content (`HookEvent.withoutPrivateContent`); a new field
   carrying prompt text, answers or commands must be added there and in the scripts in `hooks/`.
 - The endpoint of a push subscription is an address the backend sends requests to: it always goes through
-  `PushEndpointValidator` (https to public addresses only).
+  `PushEndpointValidator` (https to public addresses only). `WebPushClient` sends with the JDK HTTP client and never
+  follows redirects; the web-push library only encrypts and signs the request (`AbstractPushService.prepareRequest`).
+  Its own senders (`PushService`, `PushAsyncService`) and their HTTP clients are excluded in `pom.xml`: don't use them.
 - Push notifications are written in the language of each device: the dashboard sends `language` with the
   subscription and again when the interface language changes. Texts are in `messages*.properties`
   (English default, `fallback-to-system-locale: false`); `PushNotifier.LANGUAGES` lists the supported ones.

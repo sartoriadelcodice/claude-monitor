@@ -179,6 +179,7 @@ Tutte le impostazioni sono variabili d'ambiente, lette da `.env` tramite Docker 
 | `JWT_SECRET`                  | —                         | Segreto che firma i login, almeno 32 caratteri (obbligatorio)      |
 | `JWT_TTL`                     | `30d`                     | Durata di un login                                                 |
 | `STALE_AFTER`                 | `30m`                     | Tempo senza eventi dopo cui una sessione diventa «Ferma»           |
+| `ARCHIVE_STALE_AFTER`         | `24h`                     | Tempo dopo cui una sessione «Ferma» viene archiviata (resta nello storico) |
 | `VAPID_PUBLIC_KEY`            | —                         | Chiave pubblica Web Push; se vuota le push sono disattivate        |
 | `VAPID_PRIVATE_KEY`           | —                         | Chiave privata Web Push                                            |
 | `VAPID_SUBJECT`               | `mailto:admin@example.com`| Contatto richiesto dal protocollo Web Push                         |

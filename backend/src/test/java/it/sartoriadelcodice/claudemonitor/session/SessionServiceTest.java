@@ -53,7 +53,7 @@ class SessionServiceTest {
             return s;
         });
         var properties = new MonitorProperties("token", null,
-                new MonitorProperties.Sessions(Duration.ofMinutes(30)), null);
+                new MonitorProperties.Sessions(Duration.ofMinutes(30), Duration.ofHours(24)), null);
         service = new SessionService(sessions, events, new SessionStateMapper(), publisher, properties,
                 Clock.fixed(NOW, ZoneOffset.UTC));
     }
@@ -127,6 +127,32 @@ class SessionServiceTest {
 
         assertThat(service.markStaleSessions()).isEqualTo(1);
         assertThat(old.getStatus()).isEqualTo(SessionStatus.STALE);
+    }
+
+    @Test
+    void staleJobArchivesSessionsStaleForTooLong() {
+        Session old = new Session("old", USER_ID, "macbook", "demo", NOW.minus(Duration.ofDays(3)));
+        old.changeStatus(SessionStatus.STALE, NOW.minus(Duration.ofDays(2)));
+        when(sessions.findByStatusAndArchivedFalseAndStatusSinceBefore(SessionStatus.STALE,
+                NOW.minus(Duration.ofHours(24)))).thenReturn(List.of(old));
+
+        assertThat(service.archiveStaleSessions()).isEqualTo(1);
+        assertThat(old.isArchived()).isTrue();
+        assertThat(old.getStatus()).isEqualTo(SessionStatus.STALE);
+        verify(publisher).publishEvent(new SessionChangedEvent(USER_ID, SessionDto.from(old), false));
+    }
+
+    @Test
+    void eventOnSessionArchivedAsStaleBringsItBack() {
+        service.handleEvent(USER_ID, event("Stop", null, null));
+        Session session = store.get("s1");
+        session.changeStatus(SessionStatus.STALE, NOW);
+        session.setArchived(true);
+
+        SessionDto dto = service.handleEvent(USER_ID, event("UserPromptSubmit", null, null));
+
+        assertThat(dto.status()).isEqualTo(SessionStatus.WORKING);
+        assertThat(dto.archived()).isFalse();
     }
 
     @Test

@@ -176,4 +176,21 @@ public class SessionService {
         }
         return stale.size();
     }
+
+    /**
+     * Archives the sessions that have been STALE for longer than the configured time. A session closed without
+     * a SessionEnd (terminal window closed, crash, backend unreachable) would otherwise stay in the main view
+     * forever. If the session is still open, its next event brings it back.
+     */
+    @Transactional
+    public int archiveStaleSessions() {
+        Instant threshold = clock.instant().minus(properties.sessions().archiveStaleAfter());
+        List<Session> old = sessions.findByStatusAndArchivedFalseAndStatusSinceBefore(SessionStatus.STALE, threshold);
+        for (Session session : old) {
+            session.setArchived(true);
+            publisher.publishEvent(
+                    new SessionChangedEvent(session.getUserId(), SessionDto.from(sessions.save(session)), false));
+        }
+        return old.size();
+    }
 }

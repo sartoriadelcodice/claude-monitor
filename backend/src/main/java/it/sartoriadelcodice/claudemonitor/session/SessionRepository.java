@@ -25,4 +25,6 @@ public interface SessionRepository extends JpaRepository<Session, String> {
     int assignOrphansTo(@Param("userId") Long userId);
 
     List<Session> findByStatusInAndLastEventAtBefore(Collection<SessionStatus> statuses, Instant threshold);
+
+    List<Session> findByStatusAndArchivedFalseAndStatusSinceBefore(SessionStatus status, Instant threshold);
 }
