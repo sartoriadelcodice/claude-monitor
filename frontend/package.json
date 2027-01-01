@@ -20,7 +20,7 @@
     "@angular/platform-browser": "^22.2.0",
     "@angular/router": "^22.2.0",
     "@angular/service-worker": "^22.2.0",
-    "@jsverse/transloco": "^8.4.0",
+    "@jsverse/transloco": "^8.4.1",
     "@primeuix/themes": "^3.1.0",
     "primeicons": "^8.0.2",
     "primeng": "^22.1.4",
